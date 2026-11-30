@@ -1,0 +1,206 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.history-page {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    color: #293c30;
+}
+
+.history-hero {
+    background: linear-gradient(120deg, #104c35, #23845a);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 25px rgba(16,76,53,0.15);
+}
+
+.history-hero h1 {
+    margin: 0 0 12px;
+    font-size: 30px;
+}
+
+.history-hero p {
+    color: #e4f4e9;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.history-card {
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border: 1px solid #e1ebe3;
+    border-left: 5px solid #c7a34b;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(30,70,45,0.07);
+    transition: 0.3s;
+}
+
+.history-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(30,70,45,0.12);
+}
+
+.history-card h3 {
+    color: #176b45;
+    font-size: 21px;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.history-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 13px;
+}
+
+.detail-box {
+    background: #f5f9f5;
+    padding: 13px;
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+}
+
+.detail-box b {
+    display: block;
+    color: #176b45;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.detail-box span {
+    color: #526258;
+    font-size: 14px;
+}
+
+.status-donated {
+    display: inline-block;
+    background: #e3f5e8;
+    color: #16834b;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.no-history {
+    background: #f5f8f4;
+    border: 1px dashed #b9d3bf;
+    border-radius: 14px;
+    padding: 35px 15px;
+    text-align: center;
+    color: #718075;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    background: #176b45;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-btn:hover {
+    background: #104c35;
+}
+
+@media(max-width:600px) {
+    .history-page {
+        padding: 12px;
+    }
+
+    .history-hero h1 {
+        font-size: 24px;
+    }
+
+    .history-card {
+        padding: 18px;
+    }
+}
+</style>
+
+<div class="history-page">
+
+    <div class="history-hero">
+        <h1>📋 Donation Tracking History</h1>
+        <p>
+            See the people who received your donated items.
+            Every donation creates a reason to smile!
+        </p>
+    </div>
+
+    {% if history %}
+
+        {% for item in history %}
+
+        <div class="history-card">
+
+            <h3>🎁 {{ item.title }}</h3>
+
+            <div class="history-details">
+
+                <div class="detail-box">
+                    <b>Category</b>
+                    <span>{{ item.category }}</span>
+                </div>
+
+                <div class="detail-box">
+                    <b>Receiver Name</b>
+                    <span>{{ item.receiver_name }}</span>
+                </div>
+
+                <div class="detail-box">
+                    <b>Receiver Phone</b>
+                    <span>{{ item.phone }}</span>
+                </div>
+
+                <div class="detail-box">
+                    <b>Receiver Address</b>
+                    <span>{{ item.address }}</span>
+                </div>
+
+                <div class="detail-box">
+                    <b>Collected Date</b>
+                    <span>{{ item.requested_at }}</span>
+                </div>
+
+            </div>
+
+            <span class="status-donated">
+                ✓ Successfully Donated
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="no-history">
+            <h3>📦 No Donation History Yet</h3>
+            <p>
+                When a receiver collects your donated item,
+                the collection details will appear here.
+            </p>
+        </div>
+
+    {% endif %}
+
+    <a class="back-btn" href="{{ url_for('my_donations') }}">
+        ← Back to My Donations
+    </a>
+
+</div>
+
+{% endblock %}

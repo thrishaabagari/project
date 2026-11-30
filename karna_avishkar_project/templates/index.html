@@ -1,0 +1,604 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.home-page {
+    --green: #176b45;
+    --deep-green: #104b33;
+    --gold: #d99a3b;
+    --cream: #fffaf1;
+    --text: #34443a;
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    padding-bottom: 35px;
+    overflow: hidden;
+}
+.home-page * { box-sizing: border-box; }
+
+.home-page a { transition: all .3s ease; }
+
+/* HERO */
+.hero-new {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    padding: 75px 7%;
+    background:
+        radial-gradient(circle at 10% 10%, #ffffffa8, transparent 35%),
+        linear-gradient(125deg, #dff2e5, #fff3df 65%, #f4e9d8);
+    border-radius: 0 0 45px 45px;
+}
+.hero-content { flex: 1 1 380px; }
+
+.hero-tag {
+    display: inline-block;
+    padding: 10px 17px;
+    border: 1px solid #c6e3d0;
+    background: #ffffffd9;
+    color: var(--green);
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.hero-content h1 {
+    color: var(--deep-green);
+    font-size: clamp(36px, 5vw, 55px);
+    line-height: 1.13;
+    margin: 23px 0 18px;
+    font-weight: 850;
+}
+.hero-content h1 span { color: #d88732; }
+
+.hero-content p {
+    max-width: 550px;
+    color: #58675e;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 14px 23px;
+    margin: 8px 8px 0 0;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    font-weight: 750;
+    background: var(--green);
+    box-shadow: 0 7px 17px #176b4528;
+}
+.hero-btn.orange { background: #dc8734; }
+.hero-btn:hover {
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 22px #0002;
+}
+
+.hero-image {
+    flex: 1 1 400px;
+    position: relative;
+}
+.hero-image::before {
+    content: "";
+    position: absolute;
+    width: 125px;
+    height: 125px;
+    right: -17px;
+    top: -17px;
+    border: 4px solid #d9a64c;
+    border-radius: 25px;
+}
+.hero-image img {
+    position: relative;
+    width: 100%;
+    height: 390px;
+    display: block;
+    object-fit: cover;
+    border-radius: 27px;
+    border: 7px solid white;
+    box-shadow: 0 18px 38px #243d2c30;
+}
+
+/* COMMON SECTION */
+.section {
+    padding: 65px 7%;
+    text-align: center;
+}
+.section-heading {
+    color: var(--deep-green);
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: 850;
+    margin: 0 0 12px;
+}
+.section-subtitle {
+    max-width: 680px;
+    margin: 0 auto 35px;
+    color: #68766d;
+    line-height: 1.8;
+    font-size: 16px;
+}
+.mini-label {
+    display: inline-block;
+    color: #b77925;
+    background: #fff0d8;
+    border-radius: 25px;
+    padding: 7px 15px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 13px;
+}
+
+/* DONATION GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    margin-top: 32px;
+    text-align: left;
+}
+.gallery-card {
+    background: white;
+    border-radius: 23px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px #294d3514;
+    border: 1px solid #e8eee7;
+    transition: .35s ease;
+}
+.gallery-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px #294d3524;
+}
+.gallery-card img {
+    width: 100%;
+    height: 285px;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s ease;
+}
+.gallery-card:hover img { transform: scale(1.035); }
+
+.gallery-content { padding: 25px 27px 28px; }
+.gallery-content h3 {
+    color: var(--green);
+    font-size: 23px;
+    margin: 0 0 12px;
+}
+.gallery-content p {
+    color: #68766d;
+    line-height: 1.85;
+    min-height: 82px;
+    margin: 0 0 15px;
+}
+.gallery-button {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 750;
+}
+.gallery-button:hover {
+    color: white;
+    background: var(--deep-green);
+    transform: translateY(-3px);
+}
+.clothes-button { background: #d98635; }
+.clothes-button:hover { background: #b96a22; }
+
+/* ROLE SECTION */
+.roles {
+    background: linear-gradient(135deg, #eaf5ed, #f8f2e6);
+    border-radius: 35px;
+    margin: 10px 3%;
+}
+.role-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 27px;
+    max-width: 950px;
+    margin: auto;
+}
+.role-card {
+    background: white;
+    border: 1px solid #e4ece5;
+    border-radius: 23px;
+    padding: 35px 25px;
+    box-shadow: 0 9px 25px #254c3212;
+    transition: .3s;
+}
+.role-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 30px #254c3220;
+}
+.role-icon {
+    width: 78px;
+    height: 78px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 15px;
+    border-radius: 24px;
+    background: #e5f4e9;
+    font-size: 40px;
+}
+.role-card.receiver .role-icon { background: #fff0df; }
+
+.role-card h3 {
+    color: var(--green);
+    font-size: 26px;
+    margin: 10px 0;
+}
+.role-card p {
+    color: #68766d;
+    line-height: 1.8;
+    min-height: 58px;
+}
+.role-card a {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    padding: 12px 16px;
+    margin: 7px 4px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+}
+.role-card a:hover {
+    color: white;
+    transform: translateY(-3px);
+    background: var(--deep-green);
+}
+.role-card.receiver a { background: #d98635; }
+.role-card.receiver a:hover { background: #b96a22; }
+
+/* RECENT DONATIONS */
+.donation-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    text-align: left;
+}
+.donation-item {
+    background: white;
+    padding: 23px;
+    border-radius: 17px;
+    border: 1px solid #e4eee6;
+    box-shadow: 0 7px 22px #254c3210;
+    transition: .3s;
+}
+.donation-item:hover { transform: translateY(-5px); }
+.donation-item h3 {
+    color: var(--green);
+    margin: 15px 0 10px;
+}
+.donation-item p {
+    line-height: 1.7;
+    color: #59665e;
+    overflow-wrap: anywhere;
+}
+.category-label {
+    display: inline-block;
+    background: #e4f4e9;
+    color: var(--green);
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 800;
+}
+.empty {
+    width: 100%;
+    text-align: center;
+    padding: 23px;
+    background: #fff0dc;
+    border-radius: 14px;
+    color: #76552d;
+}
+
+/* CLOSING */
+.closing {
+    position: relative;
+    margin: 30px 7%;
+    padding: 52px 22px;
+    text-align: center;
+    color: white;
+    border-radius: 25px;
+    background: linear-gradient(115deg, #104b33, #21845b 65%, #d98635);
+    box-shadow: 0 12px 30px #176b4528;
+}
+.closing h2 {
+    font-size: clamp(25px, 4vw, 34px);
+    margin: 0 0 13px;
+}
+.closing p {
+    line-height: 1.9;
+    font-size: 17px;
+    color: #f4fff7;
+}
+.closing h3 {
+    margin-top: 22px;
+    letter-spacing: 1.5px;
+    font-size: 16px;
+    color: #ffe5b4;
+}
+
+/* RESPONSIVE */
+@media(max-width: 760px) {
+    .hero-new {
+        flex-direction: column;
+        padding: 45px 6%;
+        gap: 35px;
+    }
+    .hero-content, .hero-image { width: 100%; }
+    .hero-image img { height: 300px; }
+    .gallery, .role-cards { grid-template-columns: 1fr; }
+    .section { padding: 48px 6%; }
+    .gallery-card img { height: 250px; }
+    .roles { margin: 5px 3%; }
+    .closing { margin: 20px 5%; }
+}
+</style>
+
+
+<div class="home-page">
+
+    <!-- HERO -->
+    <section class="hero-new">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                💚 KARNA AVISHKAR · LIVING BY GIVING
+            </span>
+
+            <h1>
+                Give What You Can.<br>
+                <span>Spread Happiness!</span>
+            </h1>
+
+            <p>
+                Every person deserves a helping hand.
+                Share your useful books and clothes with
+                people who need them. Your small act of
+                kindness can bring hope to someone's life.
+            </p>
+
+            <a href="{{ url_for('donor_register') }}"
+               class="hero-btn">
+                🎁 Donate Now
+            </a>
+
+            <a href="{{ url_for('receiver_register') }}"
+               class="hero-btn orange">
+                🤝 Get Help
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://static.mygov.in/media/self4society/2021/03/mygov-1000000000143145067.jpg"
+                alt="Volunteers distributing clothes to families">
+        </div>
+
+    </section>
+
+
+    <!-- BOOKS AND CLOTHES -->
+    <section class="section">
+
+        <span class="mini-label">SHARE KINDNESS</span>
+
+        <h2 class="section-heading">
+            Be the Reason for Someone's Smile ❤️
+        </h2>
+
+        <p class="section-subtitle">
+            Your small contribution can bring hope and happiness
+            to children and families. Give useful things a second life.
+        </p>
+
+        <div class="gallery">
+
+            <!-- BOOKS -->
+            <div class="gallery-card">
+
+                <img
+                    src="https://jharkhandfoundationkendra.org/content/assets/images/background/Social%20Upliftment%20%282%29.jpg"
+                    alt="Children receiving books and notebooks">
+
+                <div class="gallery-content">
+
+                    <h3>📚 Give Books. Share Knowledge.</h3>
+
+                    <p>
+                        Donate your useful books to children
+                        who need learning resources. Help them
+                        learn, grow and move towards their dreams.
+                    </p>
+
+                    <a href="{{ url_for('donor_register') }}"
+                       class="gallery-button">
+                        Donate Books
+                    </a>
+
+                </div>
+            </div>
+
+
+            <!-- CLOTHES -->
+            <div class="gallery-card">
+
+                <img
+                    src="https://img77.uenicdn.com/image/upload/v1571644911/business/468930af-f203-45fa-aa8e-40762be16ee3/images--26-jpeg.jpg"
+                    alt="Volunteer helping children with donated clothes">
+
+                <div class="gallery-content">
+
+                    <h3>👕 Give Clothes. Spread Care.</h3>
+
+                    <p>
+                        Donate clean and wearable clothes
+                        to people in need. Your kindness can
+                        bring warmth, comfort and happiness.
+                    </p>
+
+                    <a href="{{ url_for('donor_register') }}"
+                       class="gallery-button clothes-button">
+                        Donate Clothes
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DONOR AND RECEIVER -->
+    <section class="section roles">
+
+        <span class="mini-label">BE A PART OF THE CHANGE</span>
+
+        <h2 class="section-heading">
+            Together, We Can Make a Difference
+        </h2>
+
+        <p class="section-subtitle">
+            Give what you have or receive what you need.
+            Every contribution matters.
+        </p>
+
+        <div class="role-cards">
+
+            <div class="role-card">
+
+                <div class="role-icon">🎁</div>
+
+                <h3>I'm a Donor</h3>
+
+                <p>
+                    Have useful books or clothes?
+                    Share them with people who need them.
+                    Your generosity can change a life.
+                </p>
+
+                <a href="{{ url_for('donor_register') }}">
+                    Donor Registration
+                </a>
+
+                <a href="{{ url_for('donor_login') }}">
+                    Donor Login
+                </a>
+
+            </div>
+
+
+            <div class="role-card receiver">
+
+                <div class="role-icon">🤝</div>
+
+                <h3>I'm a Receiver</h3>
+
+                <p>
+                    Looking for useful donated books or clothes?
+                    Register and find items shared by generous donors.
+                </p>
+
+                <a href="{{ url_for('receiver_register') }}">
+                    Receiver Registration
+                </a>
+
+                <a href="{{ url_for('receiver_login') }}">
+                    Receiver Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECENT DONATIONS -->
+    <section class="section">
+
+        <span class="mini-label">LATEST SHARES</span>
+
+        <h2 class="section-heading">
+            Recently Shared Donations
+        </h2>
+
+        <p class="section-subtitle">
+            Explore the books and clothes shared by our generous donors.
+        </p>
+
+        <div class="donation-list">
+
+            {% for item in donations %}
+
+                <div class="donation-item">
+
+                    <span class="category-label">
+                        {{ item.category }}
+                    </span>
+
+                    <h3>{{ item.title }}</h3>
+
+                    <p>{{ item.description }}</p>
+
+                    <p>
+                        <b>Condition:</b>
+                        {{ item.item_condition }}
+                    </p>
+
+                    <p>
+                        <b>Location:</b>
+                        {{ item.location }}
+                    </p>
+
+                    <p>
+                        <b>Donor:</b>
+                        {{ item.donor_name }}
+                    </p>
+
+                </div>
+
+            {% else %}
+
+                <p class="empty">
+                    💚 No donations available right now.
+                    Be the first to share something!
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL MESSAGE -->
+    <section class="closing">
+
+        <h2>Small Things. Big Difference. ❤️</h2>
+
+        <p>
+            Give with love. Share with kindness.<br>
+            Help someone build a better future.
+        </p>
+
+        <h3>KARNA AVISHKAR – LIVING BY GIVING</h3>
+
+    </section>
+
+</div>
+
+{% endblock %}

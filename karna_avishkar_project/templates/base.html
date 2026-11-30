@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Karna Avishkar | Living by Giving</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #fffaf2;
+            color: #293c31;
+        }
+
+        /* TOP BAR */
+        .topbar {
+            background: linear-gradient(90deg, #103d2b, #176b45);
+            color: white;
+            text-align: center;
+            padding: 9px 12px;
+            font-size: 12px;
+            letter-spacing: .6px;
+        }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,.97);
+            box-shadow: 0 5px 25px rgba(20,60,35,.09);
+            border-bottom: 1px solid #edf2ec;
+        }
+
+        .navbar {
+            max-width: 1450px;
+            margin: auto;
+            padding: 13px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* BRAND */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .brand-icon {
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            background: linear-gradient(135deg, #125337, #3ca879);
+            border-radius: 18px;
+            box-shadow: 0 7px 17px #176b4530;
+            border: 2px solid #d9f0df;
+        }
+
+        .brand-text h1 {
+            color: #176b45;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -.6px;
+            white-space: nowrap;
+        }
+
+        .brand-text p {
+            color: #d48635;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2.2px;
+            margin-top: 2px;
+        }
+
+        /* NAVIGATION */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #344b3c;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 650;
+            transition: all .3s ease;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            background: #e8f5eb;
+            color: #176b45;
+            transform: translateY(-2px);
+        }
+
+        nav a.donor-link {
+            color: white;
+            background: #176b45;
+            box-shadow: 0 5px 13px #176b4525;
+        }
+
+        nav a.receiver-link {
+            color: white;
+            background: #d98635;
+            box-shadow: 0 5px 13px #d9863525;
+        }
+
+        nav a.logout-link {
+            color: #bd3535;
+            background: #fff0ed;
+        }
+
+        nav a.donor-link:hover {
+            color: white;
+            background: #104d32;
+        }
+
+        nav a.receiver-link:hover {
+            color: white;
+            background: #b96b26;
+        }
+
+        nav a.logout-link:hover {
+            background: #ffe1dd;
+            color: #a32424;
+        }
+
+        /* MAIN */
+        main {
+            min-height: 70vh;
+        }
+
+        /* FLASH MESSAGES */
+        .flash-message {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 15px 20px;
+            border-radius: 12px;
+            background: #e3f5e9;
+            color: #176b45;
+            border-left: 5px solid #176b45;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px #00000008;
+        }
+
+        .flash-message.error,
+        .flash-message.danger {
+            background: #fff0ef;
+            color: #b52c2c;
+            border-left-color: #c83d3d;
+        }
+
+        .flash-message.warning {
+            background: #fff5df;
+            color: #93601c;
+            border-left-color: #d99a3b;
+        }
+
+        /* FOOTER */
+        footer {
+            background:
+                radial-gradient(circle at 90% 10%, #ffffff12, transparent 25%),
+                linear-gradient(130deg, #103d2b, #176b45);
+            color: white;
+            padding: 55px 7% 22px;
+            margin-top: 45px;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 50px;
+        }
+
+        .footer-about h2 {
+            color: #f4bb75;
+            font-size: 25px;
+            margin-bottom: 16px;
+        }
+
+        .footer-content h3 {
+            color: #f4bb75;
+            font-size: 17px;
+            margin-bottom: 17px;
+        }
+
+        .footer-content p {
+            color: #e2eee6;
+            line-height: 1.9;
+            font-size: 13px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: #e2eee6;
+            font-size: 13px;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .footer-links a:hover {
+            color: #f4bb75;
+            padding-left: 6px;
+        }
+
+        .footer-highlight {
+            margin-top: 20px;
+            padding: 16px;
+            background: #ffffff13;
+            border: 1px solid #ffffff20;
+            border-radius: 13px;
+            color: #ffedcf;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer-divider {
+            max-width: 1300px;
+            height: 1px;
+            background: #ffffff30;
+            margin: 35px auto 20px;
+        }
+
+        .copyright {
+            max-width: 1300px;
+            margin: auto;
+            text-align: center;
+            color: #d5e5dc;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 1050px) {
+            .navbar {
+                flex-direction: column;
+                gap: 13px;
+            }
+
+            nav { width: 100%; }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .topbar {
+                font-size: 10px;
+            }
+
+            .navbar { padding: 13px 3%; }
+
+            .brand-text h1 { font-size: 20px; }
+
+            nav { gap: 5px; }
+
+            nav a {
+                padding: 8px;
+                font-size: 10px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            footer {
+                padding: 40px 7% 20px;
+            }
+
+            .flash-message {
+                margin: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+        💚 Share What You Have • Help Those in Need • Spread Happiness
+    </div>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="navbar">
+
+            <a href="{{ url_for('home') }}" class="brand">
+
+                <div class="brand-icon">💚</div>
+
+                <div class="brand-text">
+                    <h1>Karna Avishkar</h1>
+                    <p>LIVING BY GIVING</p>
+                </div>
+
+            </a>
+
+            <!-- NAVIGATION -->
+            <nav>
+
+                <a href="{{ url_for('home') }}">
+                    🏠 Home
+                </a>
+
+                <a class="donor-link"
+                   href="{{ url_for('donor_register') }}">
+                    🎁 Donor Register
+                </a>
+
+                <a href="{{ url_for('donor_login') }}">
+                    Donor Login
+                </a>
+
+                <a class="receiver-link"
+                   href="{{ url_for('receiver_register') }}">
+                    🤝 Receiver Register
+                </a>
+
+                <a href="{{ url_for('receiver_login') }}">
+                    Receiver Login
+                </a>
+
+                {% if session.get('user_id') or session.get('receiver_id') %}
+
+                    <a class="logout-link"
+                       href="{{ url_for('logout') }}">
+                        Logout ↗
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-about">
+
+                <h2>💚 Karna Avishkar</h2>
+
+                <p>
+                    Living by Giving is our mission.
+                    We connect generous donors with people
+                    who need useful books and clothes.
+                    Together, let's spread kindness and happiness.
+                </p>
+
+                <div class="footer-highlight">
+                    "A small donation can make a big difference
+                    in someone's life." ❤️
+                </div>
+
+            </div>
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <div class="footer-links">
+
+                    <a href="{{ url_for('home') }}">🏠 Home</a>
+
+                    <a href="{{ url_for('donor_register') }}">
+                        🎁 Become a Donor
+                    </a>
+
+                    <a href="{{ url_for('receiver_register') }}">
+                        🤝 Become a Receiver
+                    </a>
+
+                    <a href="{{ url_for('donor_login') }}">
+                        Donor Login
+                    </a>
+
+                    <a href="{{ url_for('receiver_login') }}">
+                        Receiver Login
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="footer-message">
+
+                <h3>Our Vision</h3>
+
+                <p>
+                    Give what you can.<br>
+                    Help someone in need.<br>
+                    Make the world a better place.
+                </p>
+
+                <div class="footer-highlight">
+                    📚 Share Knowledge<br>
+                    👕 Share Clothes<br>
+                    ❤️ Share Happiness
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="copyright">
+
+            © 2026 Karna Avishkar | Living by Giving
+
+            <br>
+
+            Share Useful Things, Spread Happiness. ❤️
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

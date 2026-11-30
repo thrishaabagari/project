@@ -1,0 +1,253 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.donation-page {
+    background: #fffaf2;
+    padding: 45px 15px;
+    min-height: 80vh;
+}
+
+.donation-card {
+    max-width: 720px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px #214b3218;
+    border: 1px solid #e8eee5;
+}
+
+.donation-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.donation-heading .icon {
+    font-size: 48px;
+}
+
+.donation-heading h2 {
+    color: #176b45;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.donation-heading p {
+    color: #778379;
+    line-height: 1.7;
+}
+
+.donation-card label {
+    display: block;
+    color: #315541;
+    font-weight: 700;
+    margin: 18px 0 8px;
+}
+
+.donation-card input,
+.donation-card select,
+.donation-card textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dce6dc;
+    border-radius: 10px;
+    background: #fffefa;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.donation-card input:focus,
+.donation-card select:focus,
+.donation-card textarea:focus {
+    border-color: #26966a;
+    box-shadow: 0 0 0 3px #26966a18;
+}
+
+.photo-box {
+    background: #f2f8f1;
+    border: 2px dashed #8bb99b;
+    padding: 22px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.photo-box input {
+    background: white;
+}
+
+.photo-preview {
+    max-width: 100%;
+    max-height: 230px;
+    margin-top: 15px;
+    border-radius: 12px;
+    display: none;
+    object-fit: contain;
+}
+
+.donation-submit {
+    width: 100%;
+    background: linear-gradient(120deg, #176b45, #26966a);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    margin-top: 25px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.donation-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px #176b4530;
+}
+
+.donation-message {
+    text-align: center;
+    color: #b47a28;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+@media(max-width: 600px) {
+    .donation-card {
+        padding: 22px 17px;
+    }
+
+    .donation-heading h2 {
+        font-size: 25px;
+    }
+}
+</style>
+
+<div class="donation-page">
+
+    <div class="donation-card">
+
+        <div class="donation-heading">
+            <div class="icon">🎁</div>
+
+            <h2>Share Your Kindness</h2>
+
+            <p>
+                Your unused books and clothes can bring happiness
+                and hope to someone in need.
+            </p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <label>Item Name</label>
+            <input
+                type="text"
+                name="title"
+                placeholder="Example: Class 8 Science Book"
+                required
+            >
+
+            <label>Choose Category</label>
+
+            <select name="category" id="category" required>
+                <option value="Books">📚 Books</option>
+                <option value="Clothes">👕 Clothes</option>
+            </select>
+
+            <label>Upload Item Photo</label>
+
+            <div class="photo-box">
+                <p>📸 Choose a clear photo of your donation</p>
+
+                <input
+                    type="file"
+                    name="item_image"
+                    id="item_image"
+                    accept="image/png,image/jpeg,image/jpg,image/webp,image/gif"
+                    required
+                >
+
+                <img
+                    id="photoPreview"
+                    class="photo-preview"
+                    alt="Selected donation photo"
+                >
+            </div>
+
+            <label>Description</label>
+
+            <textarea
+                name="description"
+                rows="4"
+                placeholder="Describe your donated item..."
+                required
+            ></textarea>
+
+            <label>Item Condition</label>
+
+            <select name="item_condition" required>
+                <option value="New">New</option>
+                <option value="Good">Good</option>
+                <option value="Used">Used</option>
+            </select>
+
+            <label>Location</label>
+
+            <input
+                type="text"
+                name="location"
+                placeholder="Area, City"
+                required
+            >
+
+            <label>Contact Number</label>
+
+            <input
+                type="tel"
+                name="contact"
+                placeholder="Enter your contact number"
+                required
+            >
+
+            <button type="submit" class="donation-submit">
+                💚 Post Donation
+            </button>
+
+            <p class="donation-message">
+                Every donation is a step towards a happier world.
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+const categorySelect = document.getElementById("category");
+const selectedCategory = new URLSearchParams(window.location.search).get("category");
+
+if (selectedCategory === "Books" || selectedCategory === "Clothes") {
+    categorySelect.value = selectedCategory;
+}
+
+const imageInput = document.getElementById("item_image");
+const preview = document.getElementById("photoPreview");
+
+imageInput.addEventListener("change", function () {
+    const file = this.files[0];
+
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    } else {
+        preview.style.display = "none";
+    }
+});
+</script>
+
+{% endblock %}

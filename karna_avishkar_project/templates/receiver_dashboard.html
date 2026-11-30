@@ -1,0 +1,639 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.receiver-page {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 20px;
+    color: #26382e;
+    font-family: Arial, sans-serif;
+}
+
+.receiver-hero {
+    background: linear-gradient(120deg, #104c35, #23845a);
+    color: white;
+    padding: 38px 25px;
+    border-radius: 22px;
+    text-align: center;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(16,76,53,0.18);
+}
+
+.receiver-hero h1 {
+    font-size: 32px;
+    margin: 0 0 12px;
+}
+
+.receiver-hero p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+    color: #e4f4e9;
+}
+
+.collection-box {
+    background: #fff;
+    border: 1px solid #dceadd;
+    border-radius: 16px;
+    padding: 22px;
+    text-align: center;
+    max-width: 450px;
+    margin: 0 auto 30px;
+    box-shadow: 0 5px 18px rgba(30,70,45,0.07);
+}
+
+.collection-box h3 {
+    color: #176b45;
+    margin: 0 0 12px;
+}
+
+.collection-count {
+    font-size: 30px;
+    font-weight: bold;
+    color: #176b45;
+}
+
+.collection-box p {
+    color: #68776c;
+    margin-bottom: 0;
+}
+
+.receiver-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 28px 0;
+}
+
+.receiver-tab {
+    border: 1px solid #d5e6d9;
+    background: white;
+    color: #176b45;
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.receiver-tab:hover,
+.receiver-tab.active {
+    background: #176b45;
+    color: white;
+    border-color: #176b45;
+    transform: translateY(-2px);
+}
+
+.receiver-section {
+    display: none;
+}
+
+.receiver-section.active {
+    display: block;
+}
+
+.section-heading {
+    text-align: center;
+    margin: 30px 0 22px;
+}
+
+.section-heading h2 {
+    color: #176b45;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #77847b;
+    font-size: 14px;
+}
+
+.donation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.donation-card {
+    background: white;
+    border-radius: 17px;
+    overflow: hidden;
+    border: 1px solid #e4ebe5;
+    box-shadow: 0 5px 18px rgba(30,70,45,0.07);
+    transition: 0.3s;
+}
+
+.donation-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(30,70,45,0.13);
+}
+
+.item-photo {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+    background: #edf5ee;
+    display: block;
+}
+
+.no-photo {
+    height: 170px;
+    background: #e8f4e9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+}
+
+.donation-info {
+    padding: 20px;
+}
+
+.donation-info h3 {
+    color: #176b45;
+    font-size: 20px;
+    margin: 0 0 15px;
+}
+
+.donation-info p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 9px 0;
+    color: #526258;
+    overflow-wrap: anywhere;
+}
+
+.donation-info b {
+    color: #304b3a;
+}
+
+.category-label {
+    display: inline-block;
+    background: #e5f4e8;
+    color: #176b45;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.get-btn {
+    width: 100%;
+    background: #176b45;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.get-btn:hover {
+    background: #104c35;
+}
+
+.not-available {
+    display: block;
+    text-align: center;
+    background: #fff0ed;
+    color: #c0392b;
+    padding: 12px;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.received-label {
+    display: block;
+    text-align: center;
+    background: #e3f5e8;
+    color: #16834b;
+    padding: 12px;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.limit-message {
+    display: block;
+    text-align: center;
+    background: #fff5df;
+    color: #9a6812;
+    padding: 12px;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.request-card {
+    background: white;
+    border: 1px solid #e4ebe5;
+    border-left: 5px solid #c7a34b;
+    border-radius: 13px;
+    padding: 20px;
+    margin: 15px 0;
+    box-shadow: 0 4px 13px rgba(30,70,45,0.05);
+}
+
+.request-card h3 {
+    color: #176b45;
+    margin-top: 0;
+}
+
+.request-card p {
+    color: #526258;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.donor-phone {
+    background: #e8f5eb;
+    padding: 10px;
+    border-radius: 8px;
+    color: #176b45 !important;
+    font-weight: bold;
+}
+
+.no-items {
+    background: #f5f8f4;
+    border: 1px dashed #b9d3bf;
+    border-radius: 14px;
+    padding: 28px 15px;
+    text-align: center;
+    color: #718075;
+    margin: 18px 0;
+}
+
+.sub-heading {
+    color: #176b45;
+    margin-top: 35px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e5eee6;
+}
+
+@media(max-width:600px) {
+    .receiver-page {
+        padding: 12px;
+    }
+
+    .receiver-hero {
+        padding: 28px 16px;
+    }
+
+    .receiver-hero h1 {
+        font-size: 25px;
+    }
+
+    .receiver-tab {
+        padding: 11px 16px;
+        font-size: 13px;
+    }
+
+    .donation-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<div class="receiver-page">
+
+    <div class="receiver-hero">
+        <h1>Welcome to Receiver Dashboard</h1>
+        <p>
+            Find useful books and clothes shared by generous donors.
+            Collect what you need and give others a chance too!
+        </p>
+    </div>
+
+    <!-- COLLECTION LIMIT -->
+
+    <div class="collection-box">
+        <h3>🎁 Your Collection</h3>
+
+        <div class="collection-count">
+            {{ collected_count }} / 2
+        </div>
+
+        <p>
+            {% if remaining_items > 0 %}
+                You can collect {{ remaining_items }} more item(s).
+            {% else %}
+                You have reached your collection limit.
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="receiver-tabs">
+
+        <button class="receiver-tab active"
+                onclick="showSection('books', this)">
+            📚 Books
+        </button>
+
+        <button class="receiver-tab"
+                onclick="showSection('clothes', this)">
+            👕 Clothes
+        </button>
+
+        <button class="receiver-tab"
+                onclick="showSection('history', this)">
+            📋 Tracking History
+        </button>
+
+    </div>
+
+    <!-- BOOKS SECTION -->
+
+    <div id="books" class="receiver-section active">
+
+        <div class="section-heading">
+            <h2>📚 Books Donation</h2>
+            <p>Explore books donated by generous people.</p>
+        </div>
+
+        {% set book_donations = donations | selectattr('category', 'equalto', 'Books') | list %}
+
+        {% if book_donations %}
+
+        <div class="donation-grid">
+
+            {% for item in book_donations %}
+
+            <div class="donation-card">
+
+                {% if item.image %}
+                <img class="item-photo"
+                     src="{{ url_for('static', filename='uploads/' ~ item.image) }}"
+                     alt="{{ item.title }}">
+                {% else %}
+                <div class="no-photo">📚</div>
+                {% endif %}
+
+                <div class="donation-info">
+
+                    <span class="category-label">BOOKS</span>
+
+                    <h3>{{ item.title }}</h3>
+
+                    <p><b>Donor Name:</b> {{ item.donor_name }}</p>
+                    <p><b>Description:</b> {{ item.description }}</p>
+                    <p><b>Condition:</b> {{ item.item_condition }}</p>
+                    <p><b>Location:</b> {{ item.location }}</p>
+
+                    {% if item.display_status == 'Received' %}
+
+                        <span class="received-label">
+                            ✓ Item Received
+                        </span>
+
+                    {% elif item.display_status == 'Available' %}
+
+                        {% if remaining_items > 0 %}
+                        <form method="POST"
+                              action="{{ url_for('request_donation', donation_id=item.id) }}">
+                            <button type="submit" class="get-btn">
+                                Get This Item
+                            </button>
+                        </form>
+                        {% else %}
+                        <span class="limit-message">
+                            Collection Limit Reached
+                        </span>
+                        {% endif %}
+
+                    {% else %}
+
+                        <span class="not-available">
+                            Not Available
+                        </span>
+
+                    {% endif %}
+
+                </div>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p class="no-items">📚 No Books are available right now.</p>
+
+        {% endif %}
+
+        <h2 class="sub-heading">My Received Books</h2>
+
+        {% set book_requests = my_requests | selectattr('category', 'equalto', 'Books') | list %}
+
+        {% if book_requests %}
+
+            {% for item in book_requests %}
+
+            <div class="request-card">
+
+                <h3>{{ item.title }}</h3>
+
+                <p><b>Donor Name:</b> {{ item.donor_name }}</p>
+                <p><b>Collected At:</b> {{ item.requested_at }}</p>
+
+                <span class="received-label">✓ Item Received</span>
+
+                <p class="donor-phone">
+                    Donor Phone: {{ item.donor_phone }}
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+        <p class="no-items">You have not collected any Books yet.</p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- CLOTHES SECTION -->
+
+    <div id="clothes" class="receiver-section">
+
+        <div class="section-heading">
+            <h2>👕 Clothes Donation</h2>
+            <p>Find clothes shared by kind-hearted donors.</p>
+        </div>
+
+        {% set clothes_donations = donations | selectattr('category', 'equalto', 'Clothes') | list %}
+
+        {% if clothes_donations %}
+
+        <div class="donation-grid">
+
+            {% for item in clothes_donations %}
+
+            <div class="donation-card">
+
+                {% if item.image %}
+                <img class="item-photo"
+                     src="{{ url_for('static', filename='uploads/' ~ item.image) }}"
+                     alt="{{ item.title }}">
+                {% else %}
+                <div class="no-photo">👕</div>
+                {% endif %}
+
+                <div class="donation-info">
+
+                    <span class="category-label">CLOTHES</span>
+
+                    <h3>{{ item.title }}</h3>
+
+                    <p><b>Donor Name:</b> {{ item.donor_name }}</p>
+                    <p><b>Description:</b> {{ item.description }}</p>
+                    <p><b>Condition:</b> {{ item.item_condition }}</p>
+                    <p><b>Location:</b> {{ item.location }}</p>
+
+                    {% if item.display_status == 'Received' %}
+
+                        <span class="received-label">
+                            ✓ Item Received
+                        </span>
+
+                    {% elif item.display_status == 'Available' %}
+
+                        {% if remaining_items > 0 %}
+                        <form method="POST"
+                              action="{{ url_for('request_donation', donation_id=item.id) }}">
+                            <button type="submit" class="get-btn">
+                                Get This Item
+                            </button>
+                        </form>
+                        {% else %}
+                        <span class="limit-message">
+                            Collection Limit Reached
+                        </span>
+                        {% endif %}
+
+                    {% else %}
+
+                        <span class="not-available">
+                            Not Available
+                        </span>
+
+                    {% endif %}
+
+                </div>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p class="no-items">👕 No Clothes are available right now.</p>
+
+        {% endif %}
+
+        <h2 class="sub-heading">My Received Clothes</h2>
+
+        {% set clothes_requests = my_requests | selectattr('category', 'equalto', 'Clothes') | list %}
+
+        {% if clothes_requests %}
+
+            {% for item in clothes_requests %}
+
+            <div class="request-card">
+
+                <h3>{{ item.title }}</h3>
+
+                <p><b>Donor Name:</b> {{ item.donor_name }}</p>
+                <p><b>Collected At:</b> {{ item.requested_at }}</p>
+
+                <span class="received-label">✓ Item Received</span>
+
+                <p class="donor-phone">
+                    Donor Phone: {{ item.donor_phone }}
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+        <p class="no-items">You have not collected any Clothes yet.</p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- TRACKING HISTORY -->
+
+    <div id="history" class="receiver-section">
+
+        <div class="section-heading">
+            <h2>📋 My Tracking History</h2>
+            <p>View the books and clothes you have collected.</p>
+        </div>
+
+        {% if my_requests %}
+
+            {% for item in my_requests %}
+
+            <div class="request-card">
+
+                <h3>{{ item.title }}</h3>
+
+                <p><b>Category:</b> {{ item.category }}</p>
+                <p><b>Donor Name:</b> {{ item.donor_name }}</p>
+                <p><b>Collected At:</b> {{ item.requested_at }}</p>
+
+                <span class="received-label">
+                    ✓ Item Received
+                </span>
+
+                <p class="donor-phone">
+                    Donor Phone: {{ item.donor_phone }}
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+        <p class="no-items">No tracking history available yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script>
+function showSection(sectionId, button) {
+
+    document.querySelectorAll(".receiver-section").forEach(function(section) {
+        section.classList.remove("active");
+    });
+
+    document.querySelectorAll(".receiver-tab").forEach(function(tab) {
+        tab.classList.remove("active");
+    });
+
+    document.getElementById(sectionId).classList.add("active");
+
+    button.classList.add("active");
+}
+</script>
+
+{% endblock %}

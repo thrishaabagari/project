@@ -1,0 +1,236 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.donor-dashboard {
+    background: #fffaf2;
+    min-height: 75vh;
+    padding: 45px 7%;
+    color: #34443a;
+}
+
+.dashboard-header {
+    background: linear-gradient(120deg, #155b3b, #26966a);
+    color: white;
+    padding: 40px;
+    border-radius: 25px;
+    margin-bottom: 35px;
+    box-shadow: 0 12px 28px #176b4525;
+}
+
+.dashboard-header h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.dashboard-header p {
+    line-height: 1.8;
+    color: #e8fff0;
+}
+
+.dashboard-label {
+    display: inline-block;
+    background: #ffffff25;
+    padding: 8px 15px;
+    border-radius: 25px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.dashboard-section-title {
+    text-align: center;
+    color: #176b45;
+    font-size: 28px;
+    margin: 35px 0 10px;
+}
+
+.dashboard-description {
+    text-align: center;
+    color: #718075;
+    margin-bottom: 28px;
+    line-height: 1.7;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 28px 22px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 25px #254c3212;
+    border: 1px solid #e7eee7;
+    transition: .3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 28px #254c3220;
+}
+
+.dashboard-icon {
+    font-size: 43px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card h3 {
+    color: #176b45;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    color: #718075;
+    line-height: 1.7;
+    font-size: 14px;
+    min-height: 65px;
+}
+
+.dashboard-button {
+    display: inline-block;
+    background: #176b45;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.dashboard-button:hover {
+    background: #104b33;
+    color: white;
+}
+
+.orange-button {
+    background: #d98635;
+}
+
+.orange-button:hover {
+    background: #b96a22;
+}
+
+.dashboard-note {
+    background: #fff0d9;
+    border-left: 5px solid #d99a3b;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 35px;
+    line-height: 1.8;
+}
+
+@media(max-width: 600px) {
+    .donor-dashboard {
+        padding: 30px 5%;
+    }
+
+    .dashboard-header {
+        padding: 27px 20px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 25px;
+    }
+
+    .dashboard-section-title {
+        font-size: 24px;
+    }
+}
+</style>
+
+<div class="donor-dashboard">
+
+    <section class="dashboard-header">
+        <span class="dashboard-label">
+            💚 KARNA AVISHKAR · DONOR PANEL
+        </span>
+
+        <h1>
+            Welcome, {{ session.get('user_name', 'Donor') }}! 🎁
+        </h1>
+
+        <p>
+            Your kindness can make someone's life better.
+            Share useful books and clothes with people in need.
+            Every small donation creates a big difference.
+        </p>
+    </section>
+
+    <h2 class="dashboard-section-title">
+        Your Donation Dashboard
+    </h2>
+
+    <p class="dashboard-description">
+        Choose an option below to manage your donations.
+    </p>
+
+    <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">📚</div>
+            <h3>Donate Books</h3>
+            <p>
+                Share your useful books and help
+                children continue their education.
+            </p>
+            <a href="{{ url_for('donate') }}?category=Books"
+               class="dashboard-button">
+                Donate Books
+            </a>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">👕</div>
+            <h3>Donate Clothes</h3>
+            <p>
+                Share clean and wearable clothes
+                with families who need them.
+            </p>
+            <a href="{{ url_for('donate') }}?category=Clothes"
+               class="dashboard-button orange-button">
+                Donate Clothes
+            </a>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">📦</div>
+            <h3>My Donations</h3>
+            <p>
+                View your donated books and clothes
+                and check their current status.
+            </p>
+            <a href="{{ url_for('my_donations') }}"
+               class="dashboard-button">
+                View Donations
+            </a>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">📊</div>
+            <h3>Donation Tracking</h3>
+            <p>
+                Check your donation history
+                and see the progress of shared items.
+            </p>
+            <a href="{{ url_for('track_history') }}"
+               class="dashboard-button">
+                Track History
+            </a>
+        </div>
+
+    </div>
+
+    <div class="dashboard-note">
+        ❤️ <b>Remember:</b>
+        A book can build a future. A piece of clothing
+        can bring comfort. Your generosity matters!
+    </div>
+
+</div>
+
+{% endblock %}

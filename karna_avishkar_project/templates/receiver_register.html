@@ -1,0 +1,271 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.receiver-page {
+    min-height: 80vh;
+    padding: 45px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f1f8ed, #fffaf1);
+    font-family: Arial, sans-serif;
+}
+
+.receiver-card {
+    width: 100%;
+    max-width: 480px;
+    background: white;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(23, 107, 69, 0.12);
+    border: 1px solid #e5eee5;
+    box-sizing: border-box;
+}
+
+.receiver-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.receiver-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e5f4e9;
+    border-radius: 50%;
+    font-size: 38px;
+}
+
+.receiver-heading h2 {
+    color: #176b45;
+    font-size: 27px;
+    margin: 10px 0;
+}
+
+.receiver-heading p {
+    color: #78877c;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.receiver-card label {
+    display: block;
+    margin: 17px 0 7px;
+    color: #315541;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.receiver-card input,
+.receiver-card textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dce7dc;
+    border-radius: 10px;
+    background: #fffefa;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+    font-family: Arial, sans-serif;
+    transition: 0.3s;
+}
+
+.receiver-card input:focus,
+.receiver-card textarea:focus {
+    border-color: #26966a;
+    box-shadow: 0 0 0 3px rgba(38, 150, 106, 0.12);
+}
+
+.receiver-card textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.show-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #176b45;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.receiver-submit {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    background: linear-gradient(120deg, #176b45, #26966a);
+    color: white;
+    border: none;
+    border-radius: 11px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.receiver-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(23, 107, 69, 0.22);
+}
+
+.receiver-login {
+    text-align: center;
+    margin-top: 22px;
+    color: #718075;
+    font-size: 14px;
+}
+
+.receiver-login a {
+    color: #176b45;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.receiver-login a:hover {
+    text-decoration: underline;
+}
+
+.receiver-note {
+    text-align: center;
+    color: #b1843c;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+@media(max-width: 500px) {
+    .receiver-card {
+        padding: 25px 19px;
+    }
+
+    .receiver-heading h2 {
+        font-size: 23px;
+    }
+}
+</style>
+
+<div class="receiver-page">
+
+    <div class="receiver-card">
+
+        <div class="receiver-heading">
+            <div class="receiver-icon">🤝</div>
+
+            <h2>Join Karna Avishkar</h2>
+
+            <p>
+                Create your receiver account and discover
+                useful books and clothes shared with kindness.
+            </p>
+        </div>
+
+        <form method="POST">
+
+            <label>Full Name</label>
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter your full name"
+                maxlength="100"
+                required
+            >
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label>Phone Number</label>
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Enter 10-digit phone number"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                title="Please enter a valid 10-digit phone number"
+                required
+            >
+
+            <label>Password</label>
+
+            <div class="password-wrapper">
+                <input
+                    type="password"
+                    name="password"
+                    id="receiverPassword"
+                    placeholder="Create your password"
+                    minlength="6"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="show-password"
+                    onclick="toggleReceiverPassword()">
+                    Show
+                </button>
+            </div>
+
+            <label>Full Address</label>
+            <textarea
+                name="address"
+                placeholder="Enter your area, city and full address"
+                required
+            ></textarea>
+
+            <button type="submit" class="receiver-submit">
+                💚 Create Receiver Account
+            </button>
+
+        </form>
+
+        <div class="receiver-login">
+            Already have an account?
+            <a href="{{ url_for('receiver_login') }}">Login here</a>
+        </div>
+
+        <p class="receiver-note">
+            Every small help can make someone's life better.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+function toggleReceiverPassword() {
+    const password = document.getElementById("receiverPassword");
+    const button = document.querySelector(".show-password");
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "Hide";
+    } else {
+        password.type = "password";
+        button.textContent = "Show";
+    }
+}
+</script>
+
+{% endblock %}

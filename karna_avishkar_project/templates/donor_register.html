@@ -1,0 +1,267 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.donor-register-page {
+    min-height: 80vh;
+    padding: 45px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f1f8ed, #fffaf1);
+    font-family: Arial, sans-serif;
+}
+
+.donor-register-card {
+    width: 100%;
+    max-width: 480px;
+    background: white;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(23, 107, 69, 0.12);
+    border: 1px solid #e5eee5;
+    box-sizing: border-box;
+}
+
+.donor-register-heading {
+    text-align: center;
+    margin-bottom: 27px;
+}
+
+.donor-register-icon {
+    width: 78px;
+    height: 78px;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e5f4e9;
+    border-radius: 50%;
+    font-size: 40px;
+}
+
+.donor-register-heading h2 {
+    color: #176b45;
+    font-size: 28px;
+    margin: 15px 0 8px;
+}
+
+.donor-register-heading p {
+    color: #78877c;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.donor-register-card label {
+    display: block;
+    color: #315541;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 17px 0 8px;
+}
+
+.donor-register-card input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dce7dc;
+    border-radius: 10px;
+    background: #fffefa;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.donor-register-card input:focus {
+    border-color: #26966a;
+    box-shadow: 0 0 0 3px rgba(38, 150, 106, 0.12);
+}
+
+.donor-password-wrapper {
+    position: relative;
+}
+
+.donor-password-wrapper input {
+    padding-right: 65px;
+}
+
+.donor-show-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #176b45;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.donor-register-submit {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    background: linear-gradient(120deg, #176b45, #26966a);
+    color: white;
+    border: none;
+    border-radius: 11px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.donor-register-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(23, 107, 69, 0.22);
+}
+
+.donor-login-link {
+    text-align: center;
+    margin-top: 23px;
+    color: #718075;
+    font-size: 14px;
+}
+
+.donor-login-link a {
+    color: #176b45;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.donor-login-link a:hover {
+    text-decoration: underline;
+}
+
+.donor-register-note {
+    text-align: center;
+    color: #b1843c;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+@media(max-width: 500px) {
+    .donor-register-card {
+        padding: 25px 19px;
+    }
+
+    .donor-register-heading h2 {
+        font-size: 24px;
+    }
+}
+</style>
+
+<div class="donor-register-page">
+
+    <div class="donor-register-card">
+
+        <div class="donor-register-heading">
+
+            <div class="donor-register-icon">🎁</div>
+
+            <h2>Become a Donor</h2>
+
+            <p>
+                Join Karna Avishkar and share your unused
+                books and clothes with people in need.
+            </p>
+
+        </div>
+
+        <form method="POST">
+
+            <label>Full Name</label>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter your full name"
+                maxlength="100"
+                required
+            >
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label>Phone Number</label>
+
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Enter 10-digit phone number"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                title="Please enter a valid 10-digit phone number"
+                required
+            >
+
+            <label>Password</label>
+
+            <div class="donor-password-wrapper">
+
+                <input
+                    type="password"
+                    name="password"
+                    id="donorRegisterPassword"
+                    placeholder="Create your password"
+                    minlength="6"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="donor-show-password"
+                    onclick="toggleDonorRegisterPassword()">
+                    Show
+                </button>
+
+            </div>
+
+            <button type="submit" class="donor-register-submit">
+                💚 Create Donor Account
+            </button>
+
+        </form>
+
+        <div class="donor-login-link">
+            Already registered?
+            <a href="{{ url_for('donor_login') }}">
+                Login here
+            </a>
+        </div>
+
+        <p class="donor-register-note">
+            Your kindness can make someone's day brighter.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+function toggleDonorRegisterPassword() {
+
+    const password = document.getElementById("donorRegisterPassword");
+    const button = document.querySelector(".donor-show-password");
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "Hide";
+    } else {
+        password.type = "password";
+        button.textContent = "Show";
+    }
+
+}
+</script>
+
+{% endblock %}

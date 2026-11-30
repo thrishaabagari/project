@@ -1,0 +1,95 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-card wide">
+
+    <h2>My Donations</h2>
+
+    <h3>Select Donation Category</h3>
+
+    <div class="cards">
+
+        <div class="donation-card">
+            <h3>📚 Books</h3>
+            <p>View all your donated books.</p>
+            <a class="btn"
+               href="{{ url_for('my_donations', category='Books') }}">
+                View Books
+            </a>
+        </div>
+
+        <div class="donation-card">
+            <h3>👕 Clothes</h3>
+            <p>View all your donated clothes.</p>
+            <a class="btn"
+               href="{{ url_for('my_donations', category='Clothes') }}">
+                View Clothes
+            </a>
+        </div>
+
+        <div class="donation-card">
+            <h3>📋 Tracking History</h3>
+            <p>View all receiver requests and their status.</p>
+            <a class="btn" href="{{ url_for('track_history') }}">
+                View Tracking History
+            </a>
+        </div>
+
+    </div>
+
+    {% if selected_category %}
+
+        <hr>
+
+        <h2>{{ selected_category }} Donations</h2>
+
+        {% if donations %}
+
+            {% for item in donations %}
+
+            <div class="donation-card">
+
+                <h3>{{ item.title }}</h3>
+
+                <p><b>Category:</b> {{ item.category }}</p>
+                <p><b>Description:</b> {{ item.description }}</p>
+                <p><b>Condition:</b> {{ item.item_condition }}</p>
+                <p><b>Location:</b> {{ item.location }}</p>
+                <p><b>Contact:</b> {{ item.contact }}</p>
+                <p><b>Status:</b> {{ item.status }}</p>
+
+                {% if item.image %}
+                    <img src="{{ url_for('static', filename='uploads/' + item.image) }}"
+                         alt="Donation Image"
+                         width="200">
+                {% endif %}
+
+            </div>
+
+            <hr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No {{ selected_category }} donations found.</p>
+
+        {% endif %}
+
+        <a class="btn" href="{{ url_for('my_donations') }}">
+            Back to Categories
+        </a>
+
+    {% endif %}
+
+    <br><br>
+
+    <a class="btn" href="{{ url_for('donate') }}">
+        Donate Another Item
+    </a>
+
+</div>
+
+{% endblock %}

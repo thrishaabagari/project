@@ -1,0 +1,244 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.receiver-login-page {
+    min-height: 80vh;
+    padding: 45px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f1f8ed, #fffaf1);
+    font-family: Arial, sans-serif;
+}
+
+.receiver-login-card {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 38px 35px;
+    border-radius: 23px;
+    border: 1px solid #e5eee5;
+    box-shadow: 0 12px 35px rgba(23, 107, 69, 0.12);
+    box-sizing: border-box;
+}
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-icon {
+    width: 78px;
+    height: 78px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e5f4e9;
+    border-radius: 50%;
+    font-size: 40px;
+}
+
+.login-heading h2 {
+    color: #176b45;
+    font-size: 28px;
+    margin: 16px 0 8px;
+}
+
+.login-heading p {
+    color: #78877c;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.receiver-login-card label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #315541;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.receiver-login-card input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce7dc;
+    border-radius: 10px;
+    background: #fffefa;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+    transition: 0.3s;
+}
+
+.receiver-login-card input:focus {
+    border-color: #26966a;
+    box-shadow: 0 0 0 3px rgba(38, 150, 106, 0.12);
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.show-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #176b45;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.login-submit {
+    width: 100%;
+    padding: 15px;
+    margin-top: 27px;
+    background: linear-gradient(120deg, #176b45, #26966a);
+    color: white;
+    border: none;
+    border-radius: 11px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(23, 107, 69, 0.22);
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 24px;
+    color: #718075;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #176b45;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+.login-note {
+    text-align: center;
+    margin-top: 20px;
+    color: #b1843c;
+    font-size: 13px;
+}
+
+@media(max-width: 500px) {
+    .receiver-login-card {
+        padding: 27px 20px;
+    }
+
+    .login-heading h2 {
+        font-size: 24px;
+    }
+}
+</style>
+
+<div class="receiver-login-page">
+
+    <div class="receiver-login-card">
+
+        <div class="login-heading">
+
+            <div class="login-icon">🤝</div>
+
+            <h2>Welcome Back!</h2>
+
+            <p>
+                Login to your Karna Avishkar account
+                and find something useful for you.
+            </p>
+
+        </div>
+
+        <form method="POST">
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your registered email"
+                required
+            >
+
+            <label>Password</label>
+
+            <div class="password-wrapper">
+
+                <input
+                    type="password"
+                    name="password"
+                    id="receiverLoginPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="show-password"
+                    onclick="toggleLoginPassword()">
+                    Show
+                </button>
+
+            </div>
+
+            <button type="submit" class="login-submit">
+                💚 Login to Account
+            </button>
+
+        </form>
+
+        <div class="register-link">
+            New Receiver?
+            <a href="{{ url_for('receiver_register') }}">
+                Create Account
+            </a>
+        </div>
+
+        <p class="login-note">
+            Living by Giving – Sharing Happiness Together.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+function toggleLoginPassword() {
+
+    const password = document.getElementById("receiverLoginPassword");
+    const button = document.querySelector(".show-password");
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "Hide";
+    } else {
+        password.type = "password";
+        button.textContent = "Show";
+    }
+
+}
+</script>
+
+{% endblock %}

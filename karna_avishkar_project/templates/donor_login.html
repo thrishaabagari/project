@@ -1,0 +1,244 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.donor-login-page {
+    min-height: 80vh;
+    padding: 45px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f1f8ed, #fffaf1);
+    font-family: Arial, sans-serif;
+}
+
+.donor-login-card {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 38px 35px;
+    border-radius: 23px;
+    border: 1px solid #e5eee5;
+    box-shadow: 0 12px 35px rgba(23, 107, 69, 0.12);
+    box-sizing: border-box;
+}
+
+.donor-login-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.donor-login-icon {
+    width: 78px;
+    height: 78px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e5f4e9;
+    border-radius: 50%;
+    font-size: 40px;
+}
+
+.donor-login-heading h2 {
+    color: #176b45;
+    font-size: 28px;
+    margin: 16px 0 8px;
+}
+
+.donor-login-heading p {
+    color: #78877c;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.donor-login-card label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #315541;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.donor-login-card input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce7dc;
+    border-radius: 10px;
+    background: #fffefa;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+    transition: 0.3s;
+}
+
+.donor-login-card input:focus {
+    border-color: #26966a;
+    box-shadow: 0 0 0 3px rgba(38, 150, 106, 0.12);
+}
+
+.donor-login-password {
+    position: relative;
+}
+
+.donor-login-password input {
+    padding-right: 65px;
+}
+
+.donor-show-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #176b45;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.donor-login-submit {
+    width: 100%;
+    padding: 15px;
+    margin-top: 27px;
+    background: linear-gradient(120deg, #176b45, #26966a);
+    color: white;
+    border: none;
+    border-radius: 11px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.donor-login-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(23, 107, 69, 0.22);
+}
+
+.donor-register-link {
+    text-align: center;
+    margin-top: 24px;
+    color: #718075;
+    font-size: 14px;
+}
+
+.donor-register-link a {
+    color: #176b45;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.donor-register-link a:hover {
+    text-decoration: underline;
+}
+
+.donor-login-note {
+    text-align: center;
+    margin-top: 20px;
+    color: #b1843c;
+    font-size: 13px;
+}
+
+@media(max-width: 500px) {
+    .donor-login-card {
+        padding: 27px 20px;
+    }
+
+    .donor-login-heading h2 {
+        font-size: 24px;
+    }
+}
+</style>
+
+<div class="donor-login-page">
+
+    <div class="donor-login-card">
+
+        <div class="donor-login-heading">
+
+            <div class="donor-login-icon">🎁</div>
+
+            <h2>Welcome Back, Donor!</h2>
+
+            <p>
+                Login to your Karna Avishkar account
+                and continue spreading happiness.
+            </p>
+
+        </div>
+
+        <form method="POST">
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your registered email"
+                required
+            >
+
+            <label>Password</label>
+
+            <div class="donor-login-password">
+
+                <input
+                    type="password"
+                    name="password"
+                    id="donorLoginPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="donor-show-password"
+                    onclick="toggleDonorLoginPassword()">
+                    Show
+                </button>
+
+            </div>
+
+            <button type="submit" class="donor-login-submit">
+                💚 Login to Account
+            </button>
+
+        </form>
+
+        <div class="donor-register-link">
+            Don't have an account?
+            <a href="{{ url_for('donor_register') }}">
+                Register here
+            </a>
+        </div>
+
+        <p class="donor-login-note">
+            Living by Giving – Every Gift Matters.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+function toggleDonorLoginPassword() {
+
+    const password = document.getElementById("donorLoginPassword");
+    const button = document.querySelector(".donor-show-password");
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "Hide";
+    } else {
+        password.type = "password";
+        button.textContent = "Show";
+    }
+
+}
+</script>
+
+{% endblock %}
